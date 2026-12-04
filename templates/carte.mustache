@@ -1,0 +1,114 @@
+{{!
+    This file is part of Moodle - https://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <https://www.gnu.org/licenses/>.
+}}
+{{!
+    @template filter_pegaselab/carte
+
+    Carte d'un parcours du catalogue PégaseLab, à la place du raccourci [pegase code=…].
+
+    Pour la personnaliser : copier ce fichier dans theme/<thème>/templates/filter_pegaselab/carte.mustache et le modifier.
+    Le script de jeu (amd/src/jeu.js) a besoin de [data-pegaselab-carte] sur la carte, de [data-pegaselab-jouer] sur le
+    bouton et de [data-pegaselab-zone] pour le jeu dans la page.
+
+    Context variables required for this template:
+    * code - code du parcours
+    * nom, langue, activite - nom, langue et type du parcours
+    * image - adresse de la copie locale de l'image, vide sans image
+    * niveaux, auteur, description, categories, licence - textes, vides si masqués par les réglages
+    * catalogue, qrcode - adresses de la fiche du catalogue et de l'image du QR code, vides si masquées
+    * style - variables CSS tirées des réglages, pour l'attribut style
+    * jouer - afficher le bouton « Jouer »
+    * mode - article, pleinecran ou onglet
+    * urljouer - adresse du jeu sur le portail
+    * hauteur - hauteur de départ du jeu, en pixels
+    * onglet - le jeu s'ouvre dans un nouvel onglet
+    * zone - le jeu s'ouvre dans la page (article ou plein écran)
+
+    Example context (json):
+    {
+        "code": "27xwn",
+        "nom": "Le trésor du château",
+        "langue": "fr",
+        "activite": "Jeu de piste",
+        "image": "",
+        "niveaux": "Collège",
+        "auteur": "Camille",
+        "description": "Un jeu de piste dans la cour du château.",
+        "categories": "Histoire-géographie et citoyenneté",
+        "licence": "CC BY-SA",
+        "catalogue": "https://pegaselab.org/catalogue/#/fiche/27xwn",
+        "qrcode": "",
+        "style": "",
+        "jouer": true,
+        "mode": "article",
+        "urljouer": "https://pegaselab.org/integrer/27xwn",
+        "hauteur": 600,
+        "onglet": false,
+        "zone": true
+    }
+}}
+<div class="pegaselab-carte" data-pegaselab-carte{{#style}} style="{{style}}"{{/style}} lang="{{langue}}">
+    <div class="pegaselab-carte__principal">
+        {{#image}}
+            <div class="pegaselab-carte__media"><img class="pegaselab-carte__image" src="{{image}}" alt="" loading="lazy"></div>
+        {{/image}}
+        <div class="pegaselab-carte__corps">
+            <p class="pegaselab-carte__type">{{activite}}</p>
+            <p class="pegaselab-carte__titre">{{nom}}</p>
+            {{#niveaux}}
+                <p class="pegaselab-carte__niveaux"><span class="pegaselab-carte__libelle">{{#str}} niveaux_libelle, filter_pegaselab {{/str}}</span> {{niveaux}}</p>
+            {{/niveaux}}
+            {{#auteur}}
+                <p class="pegaselab-carte__auteur"><span class="pegaselab-carte__libelle">{{#str}} auteur_libelle, filter_pegaselab {{/str}}</span> {{auteur}}</p>
+            {{/auteur}}
+            {{#description}}
+                <p class="pegaselab-carte__description">{{description}}</p>
+            {{/description}}
+            {{#categories}}
+                <p class="pegaselab-carte__categories">{{categories}}</p>
+            {{/categories}}
+
+            <div class="pegaselab-carte__actions">
+                {{#jouer}}
+                    <a class="pegaselab-bouton" href="{{urljouer}}" target="_blank" rel="noopener"
+                        data-pegaselab-jouer="{{mode}}" data-pegaselab-hauteur="{{hauteur}}" data-pegaselab-titre="{{nom}}"
+                        data-pegaselab-fermer="{{#str}} fermer, filter_pegaselab {{/str}}">{{#onglet}}{{#str}} jouer_onglet, filter_pegaselab {{/str}}{{/onglet}}{{^onglet}}{{#str}} jouer, filter_pegaselab {{/str}}{{/onglet}}</a>
+                {{/jouer}}
+                {{#catalogue}}
+                    <a class="pegaselab-lien" href="{{catalogue}}" target="_blank" rel="noopener">{{#str}} voir_catalogue, filter_pegaselab {{/str}}</a>
+                {{/catalogue}}
+            </div>
+
+            {{#qrcode}}
+                <details class="pegaselab-carte__qrcode">
+                    <summary>{{#str}} qrcode_ouvrir, filter_pegaselab {{/str}}</summary>
+                    <p>{{#str}} qrcode_aide, filter_pegaselab {{/str}}</p>
+                    <img src="{{qrcode}}" alt="{{#str}} qrcode_alt, filter_pegaselab {{/str}}" width="180" height="210" loading="lazy">
+                </details>
+            {{/qrcode}}
+
+            <p class="pegaselab-carte__pied">
+                {{#licence}}
+                    <span class="pegaselab-carte__licence">{{licence}}</span>
+                {{/licence}}
+                <span class="pegaselab-carte__code">{{#str}} code, filter_pegaselab {{/str}} {{code}}</span>
+            </p>
+        </div>
+    </div>
+    {{#zone}}
+        <div class="pegaselab-carte__jeu" data-pegaselab-zone hidden></div>
+    {{/zone}}
+</div>
