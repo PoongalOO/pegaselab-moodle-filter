@@ -184,7 +184,7 @@ final class text_filter_test extends \advanced_testcase {
         $this->setAdminUser();
         $html = $this->filtrer('[pegase code=absent1]');
         $this->assertStringContainsString('PégaseLab trail “absent1” not displayed.', $html);
-        $this->assertStringContainsString('This trail is not in the PégaseLab catalogue', $html);
+        $this->assertStringContainsString('This trail cannot be embedded', $html);
         $html = $this->filtrer('[pegase code=mauvais!]');
         $this->assertStringContainsString('Invalid trail code', $html);
     }

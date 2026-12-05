@@ -25,8 +25,8 @@
 defined('MOODLE_INTERNAL') || die();
 
 $plugin->component = 'filter_pegaselab';
-$plugin->version = 2026120400;
-$plugin->release = '1.0.0';
+$plugin->version = 2026120500;
+$plugin->release = '1.0.1';
 $plugin->maturity = MATURITY_STABLE;
 // Moodle 4.1 et suivants.
 $plugin->requires = 2022112800;
