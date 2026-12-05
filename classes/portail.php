@@ -35,7 +35,7 @@ class portail {
     /** Durée de cache d'une fiche, en secondes */
     const CACHE = HOURSECS;
 
-    /** Durée de cache d'une réponse « parcours absent du catalogue », en secondes */
+    /** Durée de cache d'une réponse « parcours absent » (non intégrable), en secondes */
     const CACHE_ABSENT = 5 * MINSECS;
 
     /** Une fiche connue reste disponible ce temps-là quand le portail ne répond pas */
@@ -64,7 +64,8 @@ class portail {
     }
 
     /**
-     * Fiche d'un parcours du catalogue (format v1), ou ['erreur' => 'code'|'absent'|'reseau']
+     * Fiche d'un parcours intégrable, au catalogue ou en intégration web (format v1), ou
+     * ['erreur' => 'code'|'absent'|'reseau']
      *
      * @param string $code
      * @return array

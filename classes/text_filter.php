@@ -24,7 +24,7 @@ if (class_exists(\core_filters\text_filter::class)) {
 }
 
 /**
- * Filtre PégaseLab : remplace [pegase code=27xwn] par la carte du parcours du catalogue PégaseLab.
+ * Filtre PégaseLab : remplace [pegase code=27xwn] par la carte du parcours PégaseLab (au catalogue ou en intégration web).
  *
  * Paramètres facultatifs, comme le modèle SPIP et le raccourci WordPress : jeu=non, mode=article|pleinecran|onglet,
  * hauteur=600. Les valeurs peuvent être entre guillemets ou non.

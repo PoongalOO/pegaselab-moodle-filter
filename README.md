@@ -1,7 +1,8 @@
 # Filtre PégaseLab pour Moodle
 
-Ce filtre affiche, dans n'importe quel texte de Moodle, la carte d'un parcours publié au catalogue
-[PégaseLab](https://pegaselab.org). Les participants peuvent y jouer sans quitter Moodle.
+Ce filtre affiche, dans n'importe quel texte de Moodle, la carte d'un parcours [PégaseLab](https://pegaselab.org) :
+un parcours publié au catalogue, ou un parcours dont l'auteur a choisi l'intégration web. Les participants peuvent y
+jouer sans quitter Moodle.
 
 ```
 [pegase code=27xwn]
@@ -43,10 +44,13 @@ bloc texte… Il peut être seul dans son paragraphe (le cas habituel) ou au mil
 - **Montrer le raccourci en exemple :** dans un bloc de code ou du texte préformaté (`<code>`, `<pre>`), il est
   laissé tel quel.
 - **Trouver le code d'un parcours :** il figure sur sa fiche dans le catalogue PégaseLab. Le bouton « Intégrer » de la
-  fiche donne aussi le raccourci à copier.
+  fiche donne aussi le raccourci à copier. Pour un parcours qui n'est pas au catalogue, son auteur trouve le raccourci
+  dans l'onglet **Diffusion** de l'éditeur, une fois la case **« Intégration web »** cochée.
 
-**Seuls les parcours publiés au catalogue PégaseLab peuvent être intégrés.** Un parcours inconnu ou retiré du
-catalogue n'est pas affiché :
+**Quels parcours peut-on intégrer ?** Un parcours en ligne, si son auteur l'a mis **au catalogue** ou a coché
+**« Intégration web »** dans l'onglet Diffusion : jeu de piste, escape game, ExpressLab, visite guidée, et les parcours
+des extensions qui le proposent (codes `ext-…`, comme Escape Place ou Diaporama). L'intégration est libre et gratuite.
+Un parcours inconnu, hors ligne, ou dont l'auteur ne propose plus l'intégration n'est pas affiché :
 - les participants voient « Ce parcours n'est pas disponible pour l'instant » ;
 - les enseignants et les gestionnaires (capacité `moodle/course:manageactivities`) voient aussi la raison.
 
@@ -60,7 +64,8 @@ Dans **Administration du site > Plugins > Filtres > PégaseLab**, on règle :
 - l'adresse du portail ;
 - le mode de jeu par défaut et la hauteur du jeu ;
 - la couleur principale, la couleur du texte des boutons et l'arrondi des angles ;
-- les éléments affichés : image, description, auteur, niveaux, disciplines, licence, QR code et lien vers le catalogue.
+- les éléments affichés : image, description, auteur, niveaux, disciplines, licence, QR code et lien vers le catalogue
+  (seulement pour un parcours au catalogue).
 
 ### 2. Les variables CSS
 
